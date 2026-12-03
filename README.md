@@ -10,7 +10,7 @@ Ten crystals (GaSe, MoS₂, WSe₂, PbO, black P, h-BN, brucite, KTaO₃, NaCl, 
 
 ## `polarisable_force_field_test/`
 
-Polarisable ZrO₂ force field of the regtest `Fist/regtest-opt/cell_sym_none`, c axis ×1.0, ×1.3, ×2.0 and sheared; gradient of one Zr and one O atom and of their additional particles (10⁻³ Ha/bohr): FD vs the current master, a variant with the correct conversion for the atoms only, and the PR. Atom gradients wrong: current master 6 of 8, PR 0 of 8; gradients of the additional particles wrong: current master 5 of 8, atoms-only variant 5 of 8, PR 0 of 8.
+Polarisable ZrO₂ force field of the regtest `Fist/regtest-opt/cell_sym_none`, c axis ×1.0, ×1.3, ×2.0 and sheared; gradient of one Zr and one O atom and of their additional particles (10⁻³ Ha/bohr; rows `ion` and `added`): FD vs the current master, a variant with the correct conversion for the atoms only, and the PR. Atom gradients wrong: current master 6 of 8, PR 0 of 8; gradients of the additional particles wrong: current master 5 of 8, atoms-only variant 5 of 8, PR 0 of 8.
 
 ## `cell_opt_43_runs/cell_strain.txt`
 
