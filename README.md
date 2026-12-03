@@ -1,16 +1,16 @@
-# CP2K CELL_OPT: atom and shell gradients in the reference cell
+# CP2K CELL_OPT: conversion of the atomic gradients to the reference cell
 
-Data for the CP2K pull request "CELL_OPT: transform atom and shell gradients with transpose Jacobian".
+Data for the CP2K pull request cp2k/cp2k#6753 (CELL_OPT gradients in the reference cell).
 
-CELL_OPT optimises the atom coordinates x in the reference cell h_ref, with Cartesian positions r = h h_ref⁻¹ x. The gradient the optimiser needs is ∂E/∂x = h_ref⁻ᵀ hᵀ ∂E/∂r. The current CP2K master maps the gradient like a position (h_ref h⁻¹ ∂E/∂r) and only for the first natom particles, so core-shell shell gradients stay Cartesian.
+During CELL_OPT the optimiser keeps the atom positions x in the start cell h_ref; the real positions are r = h h_ref⁻¹ x (h: current cell). By the chain rule the optimiser needs ∂E/∂x = h_ref⁻ᵀ hᵀ ∂E/∂r. The current CP2K master converts the gradient like a position (h_ref h⁻¹ ∂E/∂r), and only for the atoms: the extra particles of the core-shell model (polarisable force fields) were not converted at all.
 
 ## `gradient_test/`
 
-Ten crystals (GaSe, MoS₂, WSe₂, PbO, black P, h-BN, brucite, KTaO₃, NaCl, Si), each in six cells: the reference cell (l1.0), the stacking axis stretched by 1.1, 1.3, 1.5, 2.0 (l1.1 … l2.0), and a sheared cell. In each cell, ∂E/∂x from CP2K (current master and with the PR) is compared with a central finite difference of the energy (`gradtest/<case>/{c0,xp,xm,yp,ym,zp,zm}`: inputs and gzipped outputs). `gradient_test.txt`: a case counts as wrong when |CP2K − FD| exceeds 1 % of max |FD| + 2·10⁻⁶ Ha/bohr in any component (same criterion in `shell_gradient_test/`). Result: 48 of 60 wrong with the current master, 0 of 60 with the PR.
+Ten crystals (GaSe, MoS₂, WSe₂, PbO, black P, h-BN, brucite, KTaO₃, NaCl, Si), each in six cells: the reference cell (l1.0), the stacking axis stretched by 1.1, 1.3, 1.5, 2.0 (l1.1 … l2.0), and a sheared cell. In each cell, ∂E/∂x from CP2K (current master and with the PR) is compared with a central finite difference of the energy (`gradtest/<case>/{c0,xp,xm,yp,ym,zp,zm}`: inputs and gzipped outputs). `gradient_test.txt`: a case counts as wrong when |CP2K − FD| exceeds 1 % of max |FD| + 2·10⁻⁶ Ha/bohr in any component (same criterion in `core_shell_model_test/`). Result: 48 of 60 wrong with the current master, 0 of 60 with the PR.
 
-## `shell_gradient_test/`
+## `core_shell_model_test/`
 
-ZrO₂ core-shell model of the regtest `Fist/regtest-opt/cell_sym_none`, c axis ×1.0, ×1.3, ×2.0 and sheared, gradient of one Zr core/shell and one O core/shell (10⁻³ Ha/bohr): FD vs current master, a variant with the transpose Jacobian but only for natom particles, and the PR. Core gradients wrong: current master 6 of 8, PR 0 of 8; shell gradients wrong: current master 5 of 8, natom-only variant 5 of 8, PR 0 of 8.
+ZrO₂ core-shell model of the regtest `Fist/regtest-opt/cell_sym_none`, c axis ×1.0, ×1.3, ×2.0 and sheared; gradient of one Zr and one O atom and of their extra core-shell particles (10⁻³ Ha/bohr): FD vs the current master, a variant with the correct conversion for the atoms only, and the PR. Atom gradients wrong: current master 6 of 8, PR 0 of 8; gradients of the extra particles wrong: current master 5 of 8, atoms-only variant 5 of 8, PR 0 of 8.
 
 ## `cell_opt_43_runs/cell_strain.txt`
 
