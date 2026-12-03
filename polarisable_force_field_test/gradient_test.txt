@@ -53,5 +53,3 @@ ion gradients wrong with ions-only: 0 of 8
 added-particle gradients wrong with fix: 0 of 8
 added-particle gradients wrong with master: 5 of 8
 added-particle gradients wrong with ions-only: 5 of 8
-
-[exited with code 0]
